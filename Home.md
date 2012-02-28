@@ -38,6 +38,7 @@ a discussion group for XWT is available here:
 
 http://groups.google.com/group/xwt-list
 
+You can also join the #xwt channel in irc.gimp.org.
 
 Getting Started
 ===============

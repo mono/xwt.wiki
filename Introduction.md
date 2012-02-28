@@ -1,9 +1,3 @@
-This document is an introduction to XWT, a cross-platform UI toolkit
-for creating desktop applications.
-
-Introduction
-============
-
 Xwt is a new .NET framework for creating desktop applications that run
 on multiple platforms from the same codebase.   Xwt works by exposing
 one unified API across all environments that is mapped to a set of

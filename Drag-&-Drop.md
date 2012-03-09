@@ -148,7 +148,8 @@ The <b>DragDrop</b> event is raised.
 <tr>
 <td valign="top">4</td>
 <td>
-The <b>Finished</b> event is raised in the source drag operation object.
+<p>The <b>Finished</b> event is raised in the source drag operation object.</p>
+<p>The <b>DeleteSource</b> property of the event arguments is set to <b>True<b> if the drag operation was a <b>Move</b>.
 </td>
 <td>
 </td>

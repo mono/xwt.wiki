@@ -1,30 +1,9 @@
 This document explains how Drag & Drop works in XWT, and which methods and events are involved.
 
-## Starting a drag operation manually
-
-<table>
-<tr>
-<td></td>
-<td>Drag Source</td>
-</tr>
-<tr>
-<td valign="top">1</td>
-<td>
-<p>The source calls Widget.CreateDragOperation to start a new drag operation. This method returns a DragOperation object which can be used to set the data to be dragged, and the drag icon to be used. For example:</p>
-
-<p><pre>
-var dragOper = someWidget.CreateDragOperation ();
-dragOper.Data.AddValue ("Hi there!");
-var img = Image.FromResource (GetType(), "someNiceIcon.png");
-dragOper.SetDragImage (img, 0, 0);
-dragOper.AllowedActions = DragDropAction.All;
-dragOper.Start ();
-</pre></p>
-</tr>
-</table>
-
 ## Starting a drag operation automatically
 
+A widget can be configured as a drag source, so XWT will start a drag operation when the user clicks and drags on the widget.
+
 <table>
 <tr>
 <td></td>
@@ -33,7 +12,7 @@ dragOper.Start ();
 <tr>
 <td valign="top">1</td>
 <td>
-<p>The source calls Widget.SetDragSource set a widget as an automatic drag source. A drag operation will be created when the user clicks and drags on the widget. For example:</p>
+<p>The source calls <b>Widget.SetDragSource</b> set a widget as an automatic drag source. For example:</p>
 <p><pre>
 someWidget.SetDragSource (TransferDataType.Text);
 </pre></p>
@@ -42,7 +21,7 @@ someWidget.SetDragSource (TransferDataType.Text);
 <tr>
 <td valign="top">2</td>
 <td>
-<p>When the user clicks and drags on the widget XWT fires the <b>DragStarted</b> event on the widget. The drag operation can be set up in the handler for the event. For example:</p>
+<p>When the user clicks and drags on the widget the <b>DragStarted</b> is fired on the widget. The drag operation can be set up in the handler for the event. For example:</p>
 
 <p><pre>
 someWidget.SetDragSource (TransferDataType.Text);
@@ -56,6 +35,31 @@ someWidget.DragStarted += delegate (object sender, DragStartedEventArgs args) {
 </pre></p>
 
 </td>
+</tr>
+</table>
+
+## Starting a drag operation manually
+
+This procedure is useful when you want to have more control on when and how a drag operation is started.
+
+<table>
+<tr>
+<td></td>
+<td>Drag Source</td>
+</tr>
+<tr>
+<td valign="top">1</td>
+<td>
+<p>The source calls <b>Widget.CreateDragOperation</b> to start a new drag operation. This method returns a DragOperation object which can be used to set the data to be dragged, and the drag icon to be used. For example:</p>
+
+<p><pre>
+var dragOper = someWidget.CreateDragOperation ();
+dragOper.Data.AddValue ("Hi there!");
+var img = Image.FromResource (GetType(), "someNiceIcon.png");
+dragOper.SetDragImage (img, 0, 0);
+dragOper.AllowedActions = DragDropAction.All;
+dragOper.Start ();
+</pre></p>
 </tr>
 </table>
 

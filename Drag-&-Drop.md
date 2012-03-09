@@ -1,0 +1,148 @@
+This document explains how Drag & Drop works in XWT, and which methods and events are involved.
+
+## Starting a drag operation manually
+
+<table>
+<tr>
+<td></td>
+<td>Drag Source</td>
+</tr>
+<tr>
+<td valign="top">1</td>
+<td>
+<p>The source calls Widget.CreateDragOperation to start a new drag operation. This method returns a DragOperation object which can be used to set the data to be dragged, and the drag icon to be used. For example:</p>
+
+<p><pre>
+var dragOper = someWidget.CreateDragOperation ();
+dragOper.Data.AddValue ("Hi there!");
+var img = Image.FromResource (GetType(), "someNiceIcon.png");
+dragOper.SetDragImage (img, 0, 0);
+dragOper.AllowedActions = DragDropAction.All;
+dragOper.Start ();
+</pre></p>
+</tr>
+</table>
+
+## Starting a drag operation automatically
+
+<table>
+<tr>
+<td></td>
+<td>Drag Source</td>
+</tr>
+<tr>
+<td valign="top">1</td>
+<td>
+<p>The source calls Widget.SetDragSource set a widget as an automatic drag source. A drag operation will be created when the user clicks and drags on the widget. For example:</p>
+<p><pre>
+someWidget.SetDragSource (TransferDataType.Text);
+</pre></p>
+</td>
+</tr>
+<tr>
+<td valign="top">2</td>
+<td>
+<p>When the user clicks and drags on the widget XWT fires the <b>DragStarted</b> event on the widget. The drag operation can be set up in the handler for the event. For example:</p>
+
+<p><pre>
+someWidget.SetDragSource (TransferDataType.Text);
+someWidget.DragStarted += delegate (object sender, DragStartedEventArgs args) {
+    var dragOper = args.DragOperation;
+    dragOper.Data.AddValue ("Hi there!");
+    var img = Image.FromResource (GetType(), "someNiceIcon.png");
+    dragOper.SetDragImage (img, 0, 0);
+    dragOper.AllowedActions = DragDropAction.All;
+}
+</pre></p>
+
+</td>
+</tr>
+</table>
+
+## Dragging over a target
+
+<table>
+<tr>
+<td></td>
+<td>Drag Source</td>
+<td>Drop Target</td>
+</tr>
+<tr>
+<td valign="top">1</td>
+<td></td>
+<td>
+The <b>DragOverCheck</b> is raised
+</td>
+</tr>
+
+<tr>
+<td valign="top">2</td>
+<td>
+If the <b>DragOver</b> event is subscribed in the target, XWT retrieves the data from the source. If the <b>DataRequestCallback</b> was set in the drag data source, it will be invoked now.
+</td>
+<td>
+</td>
+</tr>
+
+<tr>
+<td valign="top">3</td>
+<td>
+</td>
+<td>
+The <b>DragOver</b> event is raised.
+</td>
+</tr>
+
+<tr>
+<td valign="top">4</td>
+<td>
+</td>
+<td>
+At any point of the sequence, if the mouse is moved outside of the widget the <b>DragLeave</b> event is raised.
+</td>
+</tr>
+</table>
+
+## Dropping
+
+<table>
+<tr>
+<td></td>
+<td>Drag Source</td>
+<td>Drop Target</td>
+</tr>
+
+<tr>
+<td valign="top">1</td>
+<td></td>
+<td>
+When the user drops over the widget, the <b>DragDropCheck</b> event is raised.
+</td>
+</tr>
+
+<tr>
+<td valign="top">2</td>
+<td>
+XWT retrieves the drag data from the source. If the <b>DataRequestCallback</b> was set in the drag data source, it will be invoked now.
+</td>
+<td>
+</td>
+</tr>
+
+<tr>
+<td valign="top">3</td>
+<td></td>
+<td>
+The <b>DragDrop</b> event is raised.
+</td>
+</tr>
+
+<tr>
+<td valign="top">4</td>
+<td>
+The <b>Finished</b> event is raised in the source drag operation object.
+</td>
+<td>
+</td>
+</tr>
+</table>

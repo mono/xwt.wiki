@@ -61,6 +61,8 @@ someWidget.DragStarted += delegate (object sender, DragStartedEventArgs args) {
 
 ## Dragging over a target
 
+This sequence starts when the users moves the mouse over a widget while dragging.
+
 <table>
 <tr>
 <td></td>

@@ -122,16 +122,9 @@ At any point of the sequence, if the mouse is moved outside of the widget the <b
 </tr>
 
 <tr>
-<td valign="top">1</td>
-<td></td>
-<td>
-<p>When the user drops over the widget, the <b>DragDropCheck</b> event is raised.</p>
-</tr>
-
-<tr>
 <td valign="top">2</td>
 <td>
-XWT retrieves the drag data from the source. If the <b>DataRequestCallback</b> was set in the drag data source, it will be invoked now.
+XWT retrieves the drag data from the source. If the <b>DataRequestCallback</b> was set in the drag data source, it will be invoked now. All this is only done if the data was not already retrieved in a DragOver event.
 </td>
 <td>
 </td>
@@ -141,7 +134,8 @@ XWT retrieves the drag data from the source. If the <b>DataRequestCallback</b> w
 <td valign="top">3</td>
 <td></td>
 <td>
-The <b>DragDrop</b> event is raised.
+<p>The <b>DragDrop</b> event is raised.</p>
+<p>The handler must set the <b>Success</b> property to True if the drop operation was successfully completed.</p>
 </td>
 </tr>
 
@@ -149,7 +143,7 @@ The <b>DragDrop</b> event is raised.
 <td valign="top">4</td>
 <td>
 <p>The <b>Finished</b> event is raised in the source drag operation object.</p>
-<p>The <b>DeleteSource</b> property of the event arguments is set to <b>True<b> if the drag operation was a <b>Move</b>.
+<p>The <b>DeleteSource</b> property of the event arguments is set to True if the drag operation was a <b>Move</b>.
 </td>
 <td>
 </td>

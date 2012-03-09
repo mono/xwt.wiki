@@ -71,7 +71,10 @@ someWidget.DragStarted += delegate (object sender, DragStartedEventArgs args) {
 <td valign="top">1</td>
 <td></td>
 <td>
-The <b>DragOverCheck</b> is raised
+<p>The <b>DragOverCheck</b> is raised.</p>
+
+<p>The handler of the event can specify in AllowedAction which drop operations are supported, or None if drop is not supported. If AllowedAction is set to something other than Default the mouse cursor is updated to reflect the new state and the sequence ends here (DragOver won't be raised in this case)</p>
+
 </td>
 </tr>
 
@@ -89,7 +92,9 @@ If the <b>DragOver</b> event is subscribed in the target, XWT retrieves the data
 <td>
 </td>
 <td>
-The <b>DragOver</b> event is raised.
+<p>The <b>DragOver</b> event is raised.</p>
+
+<p>The handler of the event must specify in AllowedAction which drop operations are supported, or None if drop is not supported. The mouse cursor is updated to reflect the new state.</p>
 </td>
 </tr>
 
@@ -105,6 +110,8 @@ At any point of the sequence, if the mouse is moved outside of the widget the <b
 
 ## Dropping
 
+<p>This sequence starts when the user releases the mouse button while over the target widget.</p>
+
 <table>
 <tr>
 <td></td>
@@ -116,8 +123,7 @@ At any point of the sequence, if the mouse is moved outside of the widget the <b
 <td valign="top">1</td>
 <td></td>
 <td>
-When the user drops over the widget, the <b>DragDropCheck</b> event is raised.
-</td>
+<p>When the user drops over the widget, the <b>DragDropCheck</b> event is raised.</p>
 </tr>
 
 <tr>

@@ -12,7 +12,7 @@ A widget can be configured as a drag source, so XWT will start a drag operation 
 <tr>
 <td valign="top">1</td>
 <td>
-<p>The source calls <b>Widget.SetDragSource</b> set a widget as an automatic drag source. For example:</p>
+<p>The source calls <b>Widget.SetDragSource</b>, which sets a widget as an automatic drag source. For example:</p>
 <p><pre>
 someWidget.SetDragSource (TransferDataType.Text);
 </pre></p>

@@ -49,3 +49,18 @@ On the other hand, icons (when composed by several images) don't have a single l
 * 64x64 (logical size 32x32, double resolution)
 
 Although the icons has two 32x32 bitmaps, those are usually different bitmaps since they need to show different levels of detail.
+
+## Creating an Image with ImageBuilder
+
+The Xwt.Drawing.ImageBuilder class can be used to create a vector or bitmap image using the XWT drawing API. Here is an example:
+
+	var builder = new ImageBuilder(50, 50);
+	var ctx = builder.Context;
+	ctx.Arc (25, 25, 25, 0, 360);
+	ctx.SetColor(Colors.Black);
+	ctx.Stroke(); // Draw a circle
+	...
+	var vectorImage = builder.ToVectorImage(); // Generates a vector image
+	var bitmap = builder.ToBitmap(); // Generates a bitmap
+
+In this example the `ToVectorImage()` will return a vector image with a default size of 50x50, although it can be scaled without losing resolution. The bitmap returned by `ToBitmap()` will have a size of 50x50 at single resolution (there are other overloads which allow getting the bitmap in other resolutions).

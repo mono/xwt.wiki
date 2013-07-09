@@ -23,9 +23,9 @@ Bitmap images have a fixed and unique size, but vector images and icons can have
 	Image image = ... // Got an image
 	var smallImage = image.WithSize (16, 16);
 
-You can check if the image has a size using the `HasFixedSize` property.
+The `WithSize(16, 16)` call returns a copy of the image that has a size fixed to 16x16. Notice that this method does not make a copy of the underlying physical image, it just creates a new Image wrapper with a fixed size, so it is a very lightweight operation.
 
-## Image Size
+This method can also be used to scale Bitmaps, and it is still a lightweight operation since the bitmap is not really physically scaled. `WithSize` simply sets the size that has been chosen for rendering.
 
 Image sizes are always specified and provided in logical pixels.
 

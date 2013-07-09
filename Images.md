@@ -3,6 +3,7 @@ The `Xwt.Drawing.Image` class can be used to load, transform and render images. 
 * Bitmaps
 * Icons (a set of images in different sizes)
 * Vector images
+* Custom drawn images
 
 XWT can only load bitmaps from files, but vector images and icons can be created using the XWT API.
 
@@ -64,3 +65,7 @@ The Xwt.Drawing.ImageBuilder class can be used to create a vector or bitmap imag
 	var bitmap = builder.ToBitmap(); // Generates a bitmap
 
 In this example the `ToVectorImage()` will return a vector image with a default size of 50x50, although it can be scaled without losing resolution. The bitmap returned by `ToBitmap()` will have a size of 50x50 at single resolution (there are other overloads which allow getting the bitmap in other resolutions).
+
+## Custom Drawn Images
+
+A custom drawn image can be created by creating a subclass of `Xwt.Drawing.DrawingImage` and overriding the method `OnDrawn()`. The `OnDrawn` method will be called every time the image needs to be rendered.

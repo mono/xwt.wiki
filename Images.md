@@ -2,6 +2,7 @@ The `Xwt.Drawing.Image` class can be used to load, transform and render images. 
 
 * Bitmaps
 * Icons (a set of images in different sizes)
+* Stock icons
 * Vector images
 * Custom drawn images
 
@@ -33,6 +34,14 @@ Image sizes are always specified and provided in logical pixels.
 ##Modifying the Transparency of an Image
 
 The method `WithAlpha()` from the Image class can be used to select the transparency to be applied to an image. It works like `WithSize()`: the method returns a copy of the `Image` object with the specified transparency applied, but it doesn't make a copy of the physical image, so it is a lightweight operation. The alpha value is recorded and used only at rendering time.
+
+##Icons
+
+An icon is an image that may need to be shown in different sizes, so it is composed by several images of different sizes. Like vector images, icons don't have a fixed size, the size has to be explicitly set before the image can be rendered. XWT doesn't support loading icons from files, icons can only be created using the static method `CreateMultiSizeIcon` from the `Image` class.
+
+##Stock Icons
+
+The `Xwt.StockIcons` class provides references to common icons. Those icons are platform-specific and are usually provided in different sizes. 
 
 ##Multi-resolution Images
 

@@ -1,5 +1,7 @@
-[Overview](https://github.com/mono/xwt/wiki/Overview)
+Welcome to XWT!
 
-[Drag & Drop](https://github.com/mono/xwt/wiki/Drag-&-Drop)
+This is a list of documents that explain how XWT works:
 
-[Coding Guidelines](https://github.com/mono/xwt/wiki/Coding-Guidelines)
+* [Overview](https://github.com/mono/xwt/wiki/Overview)
+* [Drag & Drop](https://github.com/mono/xwt/wiki/Drag-&-Drop)
+* [Coding Guidelines](https://github.com/mono/xwt/wiki/Coding-Guidelines)

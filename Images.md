@@ -29,10 +29,19 @@ This method can also be used to scale Bitmaps, and it is still a lightweight ope
 
 Image sizes are always specified and provided in logical pixels.
 
-## Multi-resolution and multi-size images
+## Multi-resolution Images
 
-XWT has support for multi-resolution and multi-size images. It means that a single Image object can contain several versions of the same image in different resolutions and in different sizes. When rendering the image, XWT choses the best image version, based on the resolution of the target surface and the desired size.
+XWT has support for multi-resolution images. It means that a single Image object can contain several versions of the same image in different resolutions. When rendering the image, XWT chooses the best image version, based on the resolution of the target surface.
 
-For example, you may have an image of logical size 16x16 with 2 resolutions: single resolution (where 1 logical pixel = 1 physical pixel) and double/retina resolution (where 1 logical pixel = 2 physical pixels). In that case, the Image object would be represented by 2 bitmaps with a size of 16x16 and 32x32 physical pixels.
+For example, you may have an image of logical size 16x16 with 2 resolutions: single resolution (where 1 logical pixel = 1 physical pixel) and double/retina resolution (where 1 logical pixel = 2 physical pixels). In that case, the Image object would be represented by 2 bitmaps with a size of 16x16 and 32x32 physical pixels. The correct bitmap would be selected at rendering time.
 
-On the other hand, an Image object may represent an image with two logical sizes 16x16 and 32x32. This image would internally contain two bitmaps of 16x16 and 32x32 physical pixels.
+Images with multiple resolutions are not to be confused with images with multiple sizes (icons). An image with multiple resolutions has a single logical size, and the fact that the image is internally represented by bitmaps with different physical sizes is completely transparent to the user of the Image.
+
+On the other hand, icons (when composed by several images) don't have a single logical size. Before using them, the size has to be specified using the `WithSize` method, like you would do for vector images. However, notice that icons can be composed by multi-resolution images. For example you could have an icon composed by 2 images of 16x16 and 32x32 with single and double resolution, in which case the Image object would internally have 4 bitmaps with the following physical pixel sizes:
+
+* 16x16 (logical size 16x16, single resolution)
+* 32x32 (logical size 16x16, double resolution)
+* 32x32 (logical size 32x32, single resolution)
+* 64x64 (logical size 32x32, double resolution)
+
+Although the icons has two 32x32 bitmaps, those are usually different bitmaps since they need to show different levels of detail.

@@ -30,11 +30,11 @@ This method can also be used to scale bitmaps, and it is still a lightweight ope
 
 Image sizes are always specified and provided in logical pixels.
 
-## Modifying the Transparency of an Image
+## Modifying the Transparency of an Image
 
 The method `WithAlpha()` from the Image class can be used to select the transparency to be applied to an image. It works like `WithSize()`: the method returns a copy of the `Image` object with the specified transparency applied, but it doesn't make a copy of the physical image, so it is a lightweight operation. The alpha value is recorded and used only at rendering time.
 
-## Multi-resolution Images
+##Multi-resolution Images
 
 XWT has support for multi-resolution images. It means that a single `Image` object can contain several versions of the same image in different resolutions. When rendering the image, XWT chooses the best image version, based on the resolution of the target surface.
 

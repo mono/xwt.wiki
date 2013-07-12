@@ -30,16 +30,6 @@ an existing Gtk# application (like MonoDevelop).   Or on Mac, you can
 host Xwt on an existing Cocoa/MonoMac application or you can host it
 in our own MonoDevelop IDE.
 
-Contributing
-============
-
-If you have any question about XWT or do you want to contribute
-a discussion group for XWT is available here:
-
-http://groups.google.com/group/xwt-list
-
-You can also join the #xwt channel in irc.gimp.org.
-
 Getting Started
 ===============
 

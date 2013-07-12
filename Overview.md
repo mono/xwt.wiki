@@ -101,12 +101,15 @@ Table layout that allows widgets to be attached to different
 anchor-points in a grid.
 
 The layout system uses an auto-sizing system similar to what is
-availble in Gtk and HTML allowing the user interface to grow or shrink
-based on the contents of the childrens on it.
+available in Gtk and HTML allowing the user interface to grow or shrink
+based on the contents of the children on it.
 
 * XwtComponent 
     * Menu
     * MenuItem
+        * CheckBoxMenuItem
+        * RadioButtonMenuItem
+        * SeparatorMenuItem
     * Widget
         * Box (Container)
             * HBox (Container)

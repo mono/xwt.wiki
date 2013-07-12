@@ -1,3 +1,13 @@
+Communication Channels
+======================
+If you have any question about XWT or do you want to contribute a discussion group for XWT is available here:
+
+http://groups.google.com/group/xwt-list
+
+You can also join the #xwt channel in irc.gimp.org.
+
+Coding Guidelines
+=================
 New code written for XWT should follow the generic [Mono Coding Guidelines](http://www.mono-project.com/Coding_Guidelines), with the following exceptions:
 
 * use camelCase for field names

@@ -55,5 +55,10 @@ Widget subclasses can provide a custom implementation of the GetPreferredSize me
         }
 
 
+## Minimum Size
 
+The **MinWidth** and **MinHeight** properties define the minimum size that a widget can have. This size has preference over the preferred size.
 
+## Requested Size
+
+The **WidthRequest** and **HeightRequest** properties define the a specific size to be used to render the widget. This size has preference over the preferred size and the minimum size.

@@ -77,4 +77,4 @@ In this example the `ToVectorImage()` will return a vector image with a default 
 
 ##Custom Drawn Images
 
-A custom drawn image can be created by creating a subclass of `Xwt.Drawing.DrawingImage` and overriding the method `OnDrawn()`. The `OnDrawn` method will be called every time the image needs to be rendered.
+A custom drawn image can be created by creating a subclass of `Xwt.Drawing.DrawingImage` and overriding the method `OnDraw ()`. The `OnDraw` method will be called every time the image needs to be rendered.

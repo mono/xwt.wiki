@@ -1,4 +1,4 @@
-XWT has a layout model based on containers. A container is a widget that can contain other widgets, and which defines a specific way of laying out those widgets. For example, the VBox container (Vertical Box), places widgets in sequence in a single column.
+XWT has a layout model based on containers. A container is a widget that can contain other widgets, and which defines a specific way of laying out those widgets. For example, the VBox container (Vertical Box), places widgets in sequence in a single column. The most important containers are:
 
 * **HBox**: a row column of widgets packed horizontally
 * **VBox**: a single column of widgets packed vertically

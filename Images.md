@@ -58,7 +58,13 @@ On the other hand, icons (when composed by several images) don't have a single l
 * 32x32 (logical size 32x32, single resolution)
 * 64x64 (logical size 32x32, double resolution)
 
-Although the icons has two 32x32 bitmaps, those are usually different bitmaps since they need to show different levels of detail.
+Although the icon has two 32x32 bitmaps, those are usually different bitmaps since they need to show different levels of detail.
+
+##Loading Images with Multiple Resolutions
+
+XWT automatically loads high-resolution versions of an image when it is available. For example, when loading an image from a file named "foo.png", XWT will look for a file named "foo**@2x**.png" at the same location. If the file is found, that image will be loaded as a double resolution version of the image.
+
+High-resolution images are automatically loaded by the Image.FromFile() and Image.FromResource() methods.
 
 ##Creating an Image with ImageBuilder
 

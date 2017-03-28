@@ -17,7 +17,7 @@ Widgets can have a margin at the left, top, right or bottom of the content they 
 
 The margin can be used to add spacing between widgets, or between the widget and the window borders. The margin area is not considered to be part of the widget, so for example if you set the background color of the widget, the area of the margin will not change color.
 
-## Placement
+## Placement
 
 The **VerticalPlacement** and **HorizontalPlacement** properties define how the widget is aligned when the space assigned to it is larger than the space it needs. The placement can have one of the following values:
 
@@ -59,6 +59,6 @@ Widget subclasses can provide a custom implementation of the GetPreferredSize me
 
 The **MinWidth** and **MinHeight** properties define the minimum size that a widget can have. This size has preference over the preferred size.
 
-## Requested Size
+## Requested Size
 
 The **WidthRequest** and **HeightRequest** properties define the a specific size to be used to render the widget. This size has preference over the preferred size and the minimum size.

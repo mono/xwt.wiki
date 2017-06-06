@@ -6,7 +6,7 @@ XWT has a layout model based on containers. A container is a widget that can con
 * **HPaned**, **VPaned**: It can contain two widgets. Widgets are placed side by side. The division between the widgets can be moved by the user using a handle. Widgets can be arranged horizontally (HPaned) or vertically (VPaned).
 * **Canvas**: widgets are placed at absolute positions. This is a good base class for creating custom containers.
 
-Here is a simple example for VBox:
+Here is a simple example for [[VBox]]:
 
 ```C#
 class MainWindow : Window
